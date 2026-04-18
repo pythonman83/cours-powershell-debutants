@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cours PowerShell complet pour les stagiaires Technicien Supérieur Systèmes et Réseaux (TSSR). Introduction, commandes, scripts, exercices pratiques et projet final.">
+  <meta name="author" content="MODE 83 — Formation TSSR">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0e27">
+  <meta name="keywords" content="PowerShell, TSSR, Technicien Systèmes et Réseaux, cours, formation, scripts, exercices, projet final">
+  <meta property="og:title" content="Cours PowerShell — Technicien Systèmes et Réseaux | MODE 83">
+  <meta property="og:description" content="Cours PowerShell complet pour les stagiaires Technicien Supérieur Systèmes et Réseaux (TSSR). Introduction, commandes, scripts, exercices pratiques et projet final.">
+  <meta property="og:image" content="images/og-image.png">
+  <meta property="og:url" content="https://mode83.net/site/cours-powershell">
+
+  <!-- Bootstrap 5.3.0 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Google Fonts : Inter (lisible) + JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Favicon principal -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+
+  <!-- Version haute résolution -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+
+  <!-- Option WebP moderne -->
+  <link rel="icon" type="image/webp" href="images/favicon-400x400.webp">
+
+  <!-- Compatibilité Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <title>Cours PowerShell — Technicien Systèmes et Réseaux | MODE 83</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+
+</head>
+
+<body>
+
+  <!-- Skip link accessibilité -->
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Barre de progression de lecture -->
+  <div class="progress-bar-fixed" id="progressBar" role="progressbar" aria-label="Progression de lecture du cours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- ============================================
+       HEADER + NAVIGATION
+  ============================================ -->
+  <header class="site-header" role="banner">
+    <nav class="navbar navbar-expand-lg" role="navigation" aria-label="Navigation principale">
+      <div class="container-fluid">
+        <a class="navbar-brand-custom" href="#top" aria-label="Accueil du cours">
+          <span class="brand-icon" aria-hidden="true"><i class="bi bi-terminal-fill"></i></span>
+          <span>Cours <span style="color:var(--ps-gold);">PowerShell</span> TSSR</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Afficher / masquer le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item"><a class="nav-link-custom" href="#introduction">Introduction</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#bases">Bases</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#fichiers">Fichiers</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#reseau">Réseau</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#scripts">Scripts</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#metier">Métier</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#exercices">Exercices</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#projet">Projet</a></li>
+            <li class="nav-item"><a class="nav-link-custom" href="#ressources">Ressources</a></li>
+          </ul>
+
+          <!-- ═══ MÉTÉO TEMPS RÉEL ═══ -->
+          <div class="weather-pill ms-lg-2 me-lg-1"
+               id="weatherPill"
+               role="status"
+               aria-live="polite"
+               aria-atomic="true"
+               aria-label="Chargement de la météo…"
+               title="Localisation en cours…">
+            <span class="weather-icon" id="weatherIcon" aria-hidden="true">🌡️</span>
+            <span class="weather-temp"     id="weatherTemp">--°</span>
+            <span class="weather-city"     id="weatherCity">Localisation…</span>
+            <span class="weather-live-dot" id="weatherLiveDot" aria-hidden="true"></span>
+          </div>
+
+          <button class="theme-toggle ms-lg-3" id="themeToggle" aria-label="Basculer entre mode sombre et mode clair" title="Changer de thème">
+            <i class="bi bi-moon-stars-fill" id="themeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- ============================================
+       HEADER + NAVIGATION
+  ============================================ -->
+
+
+
+  <!-- ============================================
+       HERO
+  ============================================ -->
+  <section class="hero" id="top" role="region" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-content">
+      <div class="hero-badge">
+        <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+        <span>Formation MODE 83 — Draguignan</span>
+      </div>
+      <h1 id="hero-title">Maîtrisez PowerShell<br>comme un vrai technicien TSSR</h1>
+      <p class="hero-subtitle">
+        Un cours complet, progressif et 100 % pratique, conçu pour les stagiaires
+        <strong>Technicien Supérieur Systèmes et Réseaux</strong>. <br> Aucune connaissance préalable requise <br> —
+        vous apprendrez à piloter, diagnostiquer et automatiser Windows avec confiance ☺️.
+      </p>
+
+      <div class="hero-stats" role="list">
+        <div class="hero-stat" role="listitem">
+          <span class="hero-stat-value">8</span>
+          <span class="hero-stat-label">Modules progressifs</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <span class="hero-stat-value">30+</span>
+          <span class="hero-stat-label">Commandes métier</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <span class="hero-stat-value">10</span>
+          <span class="hero-stat-label">Exercices pratiques</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <span class="hero-stat-value">1</span>
+          <span class="hero-stat-label">Projet final complet</span>
+        </div>
+      </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-logo-wrap">
+          <div class="hero-halo"></div>
+          <div class="hero-ring"></div>
+          <div class="hero-ring-2"></div>
+          <div class="hero-dots">
+            <span class="hero-dot hero-dot-1"></span>
+            <span class="hero-dot hero-dot-2"></span>
+            <span class="hero-dot hero-dot-3"></span>
+          </div>
+          <img
+            src="images/favicon-400x400.webp"
+            alt="Maîtrisez PowerShell comme un vrai technicien TSSR — MODE 83"
+            class="hero-logo-img"
+            width="400"
+            height="400"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============================================
+       HERO
+  ============================================ -->
+
+
+
+  <!-- ============================================
+       CONTENU PRINCIPAL
+       ============================================ -->
+  <main id="main-content" role="main">
+    <div class="container">
+
+      <!-- ================= INTRODUCTION ================= -->
+      <section class="section-block" id="introduction" aria-labelledby="intro-title">
+        <div class="section-number">01 — Introduction</div>
+        <div class="section-title">
+          <div class="section-icon gold" aria-hidden="true"><i class="bi bi-stars"></i></div>
+          <h2 id="intro-title">Bienvenue dans le monde de PowerShell</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <h3>🚀 Qu'est-ce que PowerShell, vraiment ?</h3>
+          <p>
+            Imaginez un outil qui vous permet de <strong>parler directement à Windows</strong>, de lui donner des ordres précis,
+            de récupérer n'importe quelle information sur un ordinateur, de surveiller un réseau, de créer des utilisateurs,
+            de dépanner un poste à distance… et tout cela en quelques lignes. <br> Cet outil existe, il s'appelle <strong style="color:var(--ps-gold);">PowerShell</strong>.
+          </p>
+          <p>
+            PowerShell est le <strong>langage officiel d'administration de Microsoft</strong>. <br> C'est à la fois un terminal de commande
+            (comme l'invite de commandes mais en beaucoup plus puissant) et un véritable langage de script. <br> Un technicien
+            qui maîtrise PowerShell peut accomplir en <strong>30 secondes</strong> ce qui prendrait <strong>30 minutes à la souris</strong>.
+          </p>
+
+          <h3 class="mt-4">💼 Pourquoi c'est essentiel pour un TSSR ?</h3>
+          <p>
+            En tant que <strong>Technicien Supérieur Systèmes et Réseaux</strong>, votre quotidien tournera autour de la gestion
+            de parcs informatiques, de la maintenance de serveurs Windows, du dépannage utilisateur et de la surveillance réseau. <br>
+            Dans <strong>toutes les entreprises sérieuses</strong>, on n'administre plus les serveurs à la souris : on utilise <strong style="color:var(--ps-gold);">PowerShell</strong>. 
+            <p>Ce langage est de plus en plus requis dans le domaine de l'administration système, car il permet de :</p>
+          </p>
+          <ul class="custom-list">
+            <li><strong>Gagner du temps :</strong> automatiser les tâches répétitives (création de comptes, nettoyage, audit)</li>
+            <li><strong>Travailler sur plusieurs machines :</strong> exécuter une commande sur 50 postes en même temps</li>
+            <li><strong>Diagnostiquer vite :</strong> identifier un problème réseau ou matériel en quelques commandes</li>
+            <li><strong>Être pris au sérieux :</strong> c'est la compétence qui différencie le bon technicien du technicien d'exception</li>
+            <li><strong>Gagner en salaire :</strong> les offres d'emploi TSSR demandent quasi systématiquement PowerShell</li>
+          </ul>
+
+          <h3 class="mt-4">🎯 Les objectifs de ce cours</h3>
+          <p>
+            À la fin de ce cours, vous serez capable de :
+          </p>
+          <ul class="custom-list">
+            <li>Comprendre la logique de PowerShell et naviguer avec aisance dans la console</li>
+            <li>Explorer le système de fichiers, les processus, les services Windows</li>
+            <li>Diagnostiquer un problème réseau avec les bonnes commandes</li>
+            <li>Écrire vos <strong>premiers scripts</strong> utiles en situation réelle</li>
+            <li>Construire un <strong>outil de diagnostic système complet</strong> (le projet final)</li>
+          </ul>
+
+          <h3 class="mt-4">💡 À qui s'adresse ce cours ?</h3>
+          <p>
+            À <strong>vous</strong>, stagiaire TSSR, qui découvrez peut-être PowerShell pour la première fois. <br> Aucune connaissance préalable
+            n'est nécessaire. <br> On part de zéro, on avance par petits pas, et on valorise chaque progression. <br>
+            L'objectif n'est pas de vous transformer en développeur, mais en <strong>technicien qui maîtrise son outil</strong>.
+          </p>
+
+          <div class="callout callout-tip">
+            <i class="bi bi-lightbulb-fill" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">Bon à savoir</div>
+              PowerShell est installé par défaut sur tous les Windows modernes. <br> Pas besoin de télécharger quoi que ce soit pour commencer —
+              appuyez simplement sur <kbd>Windows</kbd> + <kbd>R</kbd>, tapez <strong style="color:var(--ps-gold);">powershell</strong> et validez.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BASES ================= -->
+      <section class="section-block" id="bases" aria-labelledby="bases-title">
+        <div class="section-number">02 — Fondamentaux</div>
+        <div class="section-title">
+          <div class="section-icon blue" aria-hidden="true"><i class="bi bi-terminal"></i></div>
+          <h2 id="bases-title">Les bases de PowerShell</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <h3>La logique des cmdlets</h3>
+          <p>
+            En PowerShell, toutes les commandes suivent le même modèle : <strong style="color:var(--ps-gold);">Verbe-Nom</strong>. <br> On appelle cela des
+            <strong style="color:var(--ps-gold);">cmdlets</strong> (prononcez « command-lets »). <br> Cette cohérence rend le langage très facile à apprendre.
+          </p>
+          <ul class="custom-list">
+            <li><code style="font-size: 1.1rem;">Get-</code> = <em>obtenir / lire</em> (Get-Process, Get-Service…)</li>
+            <li><code style="font-size: 1.1rem;">Set-</code> = <em>modifier</em> (Set-Location, Set-ExecutionPolicy…)</li>
+            <li><code style="font-size: 1.1rem;">New-</code> = <em>créer</em> (New-Item, New-LocalUser…)</li>
+            <li><code style="font-size: 1.1rem;">Remove-</code> = <em>supprimer</em> (Remove-Item…)</li>
+            <li><code style="font-size: 1.1rem;">Start-</code> / <code style="font-size: 1.1rem;">Stop-</code> = <em>démarrer / arrêter</em> (Start-Service…)</li>
+          </ul>
+
+          <h3 class="mt-4">Les 3 commandes à connaître absolument</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">premiers-pas.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># 1. Lister TOUTES les commandes disponibles</span>
+<span class="tok-cmd">Get-Command</span>
+
+<span class="tok-cmt"># 2. Obtenir l'aide sur une commande</span>
+<span class="tok-cmd">Get-Help</span> <span class="tok-cmd">Get-Process</span> <span class="tok-param">-Examples</span>
+
+<span class="tok-cmt"># 3. Afficher les propriétés d'un objet</span>
+<span class="tok-cmd">Get-Process</span> | <span class="tok-cmd">Get-Member</span>
+
+<span class="tok-cmt"># Astuce : Tab complète automatiquement les noms !</span></pre>
+          </div>
+
+          <div class="callout callout-info">
+            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">Le réflexe du pro</div>
+              Vous ne connaissez pas une commande ? <br> Tapez <code style="font-size: 1.1rem;">Get-Help nom-de-la-commande</code>. <br> C'est le réflexe
+              de tout bon technicien. <br> PowerShell vous apprend lui-même à utiliser PowerShell.
+            </div>
+          </div>
+
+          <h3 class="mt-4">Le tableau des cmdlets incontournables</h3>
+          <div class="table-responsive">
+            <table class="cmd-table" aria-label="Tableau des commandes PowerShell de base">
+              <thead>
+                <tr>
+                  <th scope="col">Commande</th>
+                  <th scope="col">Rôle</th>
+                  <th scope="col">Exemple concret</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>Get-Command</code></td><td>Liste toutes les commandes</td><td>Explorer ce que PowerShell sait faire</td></tr>
+                <tr><td><code>Get-Help</code></td><td>Affiche l'aide d'une commande</td><td>Apprendre en autonomie</td></tr>
+                <tr><td><code>Get-Process</code></td><td>Liste les processus en cours</td><td>Voir ce qui tourne sur le poste</td></tr>
+                <tr><td><code>Get-Service</code></td><td>Liste les services Windows</td><td>Vérifier qu'un service est bien actif</td></tr>
+                <tr><td><code>Get-Member</code></td><td>Affiche les propriétés d'un objet</td><td>Savoir ce qu'on peut extraire</td></tr>
+                <tr><td><code>Clear-Host</code></td><td>Efface l'écran (ou <code>cls</code>)</td><td>Repartir sur une console propre</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FICHIERS ================= -->
+      <section class="section-block" id="fichiers" aria-labelledby="fichiers-title">
+        <div class="section-number">03 — Système</div>
+        <div class="section-title">
+          <div class="section-icon cyan" aria-hidden="true"><i class="bi bi-folder-fill"></i></div>
+          <h2 id="fichiers-title">Navigation & manipulation de fichiers</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <p style="font-size: 1.1rem;">
+            En tant que technicien, vous allez constamment explorer des répertoires, chercher des fichiers de logs, nettoyer
+            des dossiers temporaires… PowerShell rend tout cela <strong>rapide et reproductible</strong>.
+          </p>
+
+          <div class="accordion accordion-custom" id="filesAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#file1" aria-expanded="false" aria-controls="file1">
+                  <i class="bi bi-compass me-2" aria-hidden="true"></i> Se déplacer dans les dossiers
+                </button>
+              </h3>
+              <div id="file1" class="accordion-collapse collapse" data-bs-parent="#filesAccordion">
+                <div class="accordion-body">
+                  <div class="code-block">
+                    <div class="code-header">
+                      <div class="code-header-left">
+                        <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                        <span class="code-filename">navigation.ps1</span>
+                      </div>
+                      <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+                    </div>
+<pre><span class="tok-cmt"># Afficher le dossier courant</span>
+<span class="tok-cmd">Get-Location</span>
+
+<span class="tok-cmt"># Changer de dossier</span>
+<span class="tok-cmd">Set-Location</span> <span class="tok-str">"C:\Users\Public"</span>
+
+<span class="tok-cmt"># Raccourci classique (comme l'invite de commandes)</span>
+<span class="tok-cmd">cd</span> C:\Windows\System32</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#file2" aria-expanded="false" aria-controls="file2">
+                  <i class="bi bi-list-ul me-2" aria-hidden="true"></i> Lister le contenu
+                </button>
+              </h3>
+              <div id="file2" class="accordion-collapse collapse" data-bs-parent="#filesAccordion">
+                <div class="accordion-body">
+                  <div class="code-block">
+                    <div class="code-header">
+                      <div class="code-header-left">
+                        <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                        <span class="code-filename">lister.ps1</span>
+                      </div>
+                      <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+                    </div>
+<pre><span class="tok-cmt"># Lister les fichiers du dossier courant</span>
+<span class="tok-cmd">Get-ChildItem</span>
+
+<span class="tok-cmt"># Filtrer uniquement les fichiers .log</span>
+<span class="tok-cmd">Get-ChildItem</span> <span class="tok-param">-Filter</span> <span class="tok-str">"*.log"</span>
+
+<span class="tok-cmt"># Chercher récursivement dans tous les sous-dossiers</span>
+<span class="tok-cmd">Get-ChildItem</span> <span class="tok-param">-Recurse</span> <span class="tok-param">-Filter</span> <span class="tok-str">"*.txt"</span></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#file3" aria-expanded="false" aria-controls="file3">
+                  <i class="bi bi-plus-circle me-2" aria-hidden="true"></i> Créer, copier, supprimer
+                </button>
+              </h3>
+              <div id="file3" class="accordion-collapse collapse" data-bs-parent="#filesAccordion">
+                <div class="accordion-body">
+                  <div class="code-block">
+                    <div class="code-header">
+                      <div class="code-header-left">
+                        <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                        <span class="code-filename">gestion-fichiers.ps1</span>
+                      </div>
+                      <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+                    </div>
+<pre><span class="tok-cmt"># Créer un nouveau dossier</span>
+<span class="tok-cmd">New-Item</span> <span class="tok-param">-Path</span> <span class="tok-str">"C:\TSSR"</span> <span class="tok-param">-ItemType</span> Directory
+
+<span class="tok-cmt"># Créer un fichier texte</span>
+<span class="tok-cmd">New-Item</span> <span class="tok-param">-Path</span> <span class="tok-str">"C:\TSSR\rapport.txt"</span> <span class="tok-param">-ItemType</span> File
+
+<span class="tok-cmt"># Copier un fichier</span>
+<span class="tok-cmd">Copy-Item</span> <span class="tok-str">"C:\TSSR\rapport.txt"</span> <span class="tok-str">"C:\TSSR\rapport-backup.txt"</span>
+
+<span class="tok-cmt"># Supprimer un fichier (ATTENTION, pas de corbeille !)</span>
+<span class="tok-cmd">Remove-Item</span> <span class="tok-str">"C:\TSSR\rapport-backup.txt"</span></pre>
+                  </div>
+                  <div class="callout callout-warn">
+                    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                    <div>
+                      <div class="callout-title">Attention !</div>
+                      <code>Remove-Item</code> supprime <strong>définitivement</strong>. Pas de corbeille possible.
+                      Testez toujours avec <code>-WhatIf</code> avant : cela simule la commande sans l'exécuter.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESEAU ================= -->
+      <section class="section-block" id="reseau" aria-labelledby="reseau-title">
+        <div class="section-number">04 — Réseau</div>
+        <div class="section-title">
+          <div class="section-icon green" aria-hidden="true"><i class="bi bi-hdd-network-fill"></i></div>
+          <h2 id="reseau-title">Commandes réseau pour le diagnostic</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <p>
+            Le réseau, c'est le <strong>cœur du métier TSSR</strong>. <br> Un utilisateur se plaint qu'internet ne marche pas,
+            une imprimante est introuvable, un serveur ne répond plus… <br> Voici les commandes qui sauvent.
+          </p>
+
+          <h3>Afficher la configuration réseau</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">config-reseau.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># Afficher toutes les infos IP de la machine</span>
+<span class="tok-cmd">Get-NetIPAddress</span>
+
+<span class="tok-cmt"># Afficher uniquement l'IPv4 active</span>
+<span class="tok-cmd">Get-NetIPAddress</span> <span class="tok-param">-AddressFamily</span> IPv4 | <span class="tok-cmd">Where-Object</span> { <span class="tok-var">$_</span>.InterfaceAlias <span class="tok-kw">-notlike</span> <span class="tok-str">"*Loopback*"</span> }
+
+<span class="tok-cmt"># Afficher les cartes réseau et leur état</span>
+<span class="tok-cmd">Get-NetAdapter</span></pre>
+          </div>
+
+          <h3 class="mt-4">Tester la connectivité</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">test-reseau.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># Ping moderne (PowerShell)</span>
+<span class="tok-cmd">Test-Connection</span> <span class="tok-str">"8.8.8.8"</span> <span class="tok-param">-Count</span> 4
+
+<span class="tok-cmt"># Tester un port spécifique (ex : port 80)</span>
+<span class="tok-cmd">Test-NetConnection</span> <span class="tok-str">"google.com"</span> <span class="tok-param">-Port</span> 80
+
+<span class="tok-cmt"># Résolution DNS</span>
+<span class="tok-cmd">Resolve-DnsName</span> <span class="tok-str">"anthropic.com"</span></pre>
+          </div>
+
+          <h3 class="mt-4">Tableau des commandes réseau essentielles</h3>
+          <div class="table-responsive">
+            <table class="cmd-table" aria-label="Commandes PowerShell réseau">
+              <thead>
+                <tr>
+                  <th scope="col">Commande</th>
+                  <th scope="col">À quoi ça sert</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>Get-NetIPAddress</code></td><td>Lister les adresses IP de la machine</td></tr>
+                <tr><td><code>Get-NetAdapter</code></td><td>État des cartes réseau (activées, déconnectées…)</td></tr>
+                <tr><td><code>Test-Connection</code></td><td>L'équivalent moderne du ping</td></tr>
+                <tr><td><code>Test-NetConnection</code></td><td>Tester un hôte ET un port (TCP)</td></tr>
+                <tr><td><code>Resolve-DnsName</code></td><td>Résoudre un nom de domaine en IP</td></tr>
+                <tr><td><code>Get-DnsClientServerAddress</code></td><td>Afficher les DNS utilisés par la machine</td></tr>
+                <tr><td><code>Get-NetRoute</code></td><td>Voir la table de routage</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCRIPTS ================= -->
+      <section class="section-block" id="scripts" aria-labelledby="scripts-title">
+        <div class="section-number">05 — Scripts</div>
+        <div class="section-title">
+          <div class="section-icon orange" aria-hidden="true"><i class="bi bi-file-earmark-code-fill"></i></div>
+          <h2 id="scripts-title">Écrire ses premiers scripts</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <p>
+            Un <strong>script PowerShell</strong>, c'est simplement un fichier texte avec l'extension <code style="font-size: 1.1rem;">.ps1</code> qui contient
+            une suite de commandes. <br> L'intérêt ? <strong>Automatiser</strong> : on écrit une fois, on exécute cent fois.
+          </p>
+
+          <h3>Les variables</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">variables.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># Une variable commence par le symbole $</span>
+<span class="tok-var">$nom</span> = <span class="tok-str">"Jean-Claude"</span>
+<span class="tok-var">$age</span> = 25
+<span class="tok-var">$adminPoste</span> = <span class="tok-var">$true</span>
+
+<span class="tok-cmt"># Afficher une variable</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Bonjour </span><span class="tok-var">$nom</span><span class="tok-str">, tu as </span><span class="tok-var">$age</span><span class="tok-str"> ans"</span></pre>
+          </div>
+
+          <h3 class="mt-4">Les conditions (if / else)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">condition.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-var">$ping</span> = <span class="tok-cmd">Test-Connection</span> <span class="tok-str">"8.8.8.8"</span> <span class="tok-param">-Count</span> 1 <span class="tok-param">-Quiet</span>
+
+<span class="tok-kw">if</span> (<span class="tok-var">$ping</span>) {
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"✅ Internet fonctionne !"</span> <span class="tok-param">-ForegroundColor</span> Green
+} <span class="tok-kw">else</span> {
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"❌ Pas de connexion internet"</span> <span class="tok-param">-ForegroundColor</span> Red
+}</pre>
+          </div>
+
+          <h3 class="mt-4">Les boucles</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">boucle.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># Liste de serveurs à pinger</span>
+<span class="tok-var">$serveurs</span> = @(<span class="tok-str">"8.8.8.8"</span>, <span class="tok-str">"1.1.1.1"</span>, <span class="tok-str">"google.com"</span>)
+
+<span class="tok-kw">foreach</span> (<span class="tok-var">$serveur</span> <span class="tok-kw">in</span> <span class="tok-var">$serveurs</span>) {
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"Test de </span><span class="tok-var">$serveur</span><span class="tok-str">..."</span>
+    <span class="tok-cmd">Test-Connection</span> <span class="tok-var">$serveur</span> <span class="tok-param">-Count</span> 1
+}</pre>
+          </div>
+
+          <div class="callout callout-warn">
+            <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">Politique d'exécution</div>
+              Par défaut, Windows <strong>bloque l'exécution des scripts .ps1</strong> pour des raisons de sécurité. <br>
+              Pour autoriser l'exécution sur votre poste de formation :
+              <code style="font-size: 1.1rem;">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> <br>
+              (à lancer <strong>en tant qu'administrateur</strong>).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= METIER ================= -->
+      <section class="section-block" id="metier" aria-labelledby="metier-title">
+        <div class="section-number">06 — Cas réels</div>
+        <div class="section-title">
+          <div class="section-icon red" aria-hidden="true"><i class="bi bi-briefcase-fill"></i></div>
+          <h2 id="metier-title">Cas concrets métier TSSR</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <p>
+            Voici des scripts qui reproduisent des <strong>situations réelles de technicien</strong>. <br> Ce sont exactement
+            le genre de commandes qu'on vous demandera de lancer en entreprise.
+          </p>
+
+          <h3>🔎 Diagnostic rapide d'un poste</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">diag-rapide.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># Nom de la machine</span>
+<span class="tok-var">$env:COMPUTERNAME</span>
+
+<span class="tok-cmt"># Utilisateur connecté</span>
+<span class="tok-var">$env:USERNAME</span>
+
+<span class="tok-cmt"># Version de Windows</span>
+<span class="tok-cmd">Get-ComputerInfo</span> <span class="tok-param">-Property</span> WindowsProductName, WindowsVersion
+
+<span class="tok-cmt"># Depuis combien de temps la machine est allumée</span>
+<span class="tok-cmt"># (compatible PowerShell 5.1 — Get-Uptime n'existe que sur PS 6+)</span>
+<span class="tok-var">$os</span> = <span class="tok-cmd">Get-CimInstance</span> Win32_OperatingSystem
+<span class="tok-var">$uptime</span> = (<span class="tok-cmd">Get-Date</span>) - <span class="tok-var">$os</span>.LastBootUpTime
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Uptime : $(</span><span class="tok-var">$uptime</span><span class="tok-str">.Days)j $(</span><span class="tok-var">$uptime</span><span class="tok-str">.Hours)h $(</span><span class="tok-var">$uptime</span><span class="tok-str">.Minutes)min $(</span><span class="tok-var">$uptime</span><span class="tok-str">.Seconds)s"</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Démarré le : $(</span><span class="tok-var">$os</span><span class="tok-str">.LastBootUpTime)"</span></pre>
+          </div>
+
+          <div class="callout callout-warn">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">⚠️ Pourquoi pas <code style="font-size: 1.1rem;">Get-Uptime</code> ?</div>
+              <code style="font-size: 1.1rem;">Get-Uptime</code> n'existe que dans <strong>PowerShell 6+ (Core / 7)</strong>. <br> Sur
+              <strong>Windows PowerShell 5.1</strong> — livré par défaut avec Windows 10/11 — il n'est pas disponible. <br>
+              La solution ci-dessus utilise <code style="font-size: 1.1rem;">Get-CimInstance Win32_OperatingSystem</code>, compatible toutes versions.
+            </div>
+          </div>
+
+          <h3 class="mt-4">🖥️ Surveillance des ressources système</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">surveillance.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># Top 5 des processus qui consomment le plus de RAM</span>
+<span class="tok-cmd">Get-Process</span> | <span class="tok-cmd">Sort-Object</span> WorkingSet <span class="tok-param">-Descending</span> | <span class="tok-cmd">Select-Object</span> <span class="tok-param">-First</span> 5
+
+<span class="tok-cmt"># Espace disque restant sur chaque volume</span>
+<span class="tok-cmd">Get-Volume</span> | <span class="tok-cmd">Select-Object</span> DriveLetter, FileSystemLabel, <span class="tok-str">@{N=</span><span class="tok-str">"Libre (GB)"</span><span class="tok-str">; E={[math]::Round($_.SizeRemaining/1GB,2)}}</span>
+
+<span class="tok-cmt"># Services qui devraient tourner mais sont arrêtés</span>
+<span class="tok-cmd">Get-Service</span> | <span class="tok-cmd">Where-Object</span> { <span class="tok-var">$_</span>.Status <span class="tok-kw">-eq</span> <span class="tok-str">"Stopped"</span> <span class="tok-kw">-and</span> <span class="tok-var">$_</span>.StartType <span class="tok-kw">-eq</span> <span class="tok-str">"Automatic"</span> }</pre>
+          </div>
+
+          <h3 class="mt-4">👥 Gestion des utilisateurs locaux</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-header-left">
+                <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                <span class="code-filename">utilisateurs.ps1</span>
+              </div>
+              <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+            </div>
+<pre><span class="tok-cmt"># Lister tous les utilisateurs locaux</span>
+<span class="tok-cmd">Get-LocalUser</span>
+
+<span class="tok-cmt"># Lister les membres du groupe Administrateurs</span>
+<span class="tok-cmd">Get-LocalGroupMember</span> <span class="tok-param">-Group</span> <span class="tok-str">"Administrateurs"</span>
+
+<span class="tok-cmt"># Créer un nouvel utilisateur</span>
+<span class="tok-var">$mdp</span> = <span class="tok-cmd">Read-Host</span> <span class="tok-str">"Mot de passe ?"</span> <span class="tok-param">-AsSecureString</span>
+<span class="tok-cmd">New-LocalUser</span> <span class="tok-param">-Name</span> <span class="tok-str">"stagiaire"</span> <span class="tok-param">-Password</span> <span class="tok-var">$mdp</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXERCICES ================= -->
+      <section class="section-block" id="exercices" aria-labelledby="exos-title">
+        <div class="section-number">07 — Pratique</div>
+        <div class="section-title">
+          <div class="section-icon purple" aria-hidden="true"><i class="bi bi-puzzle-fill"></i></div>
+          <h2 id="exos-title">Exercices pratiques progressifs</h2>
+        </div>
+
+        <div class="callout callout-info">
+          <i class="bi bi-lightbulb" aria-hidden="true"></i>
+          <div>
+            <div class="callout-title">Comment pratiquer ?</div>
+            Chaque exercice propose un objectif métier réel. <br> Essayez d'abord <strong>sans regarder la solution</strong> <br> —
+            c'est en cherchant qu'on apprend. <br> Cliquez ensuite sur « Afficher la solution » pour comparer.
+          </div>
+        </div>
+
+        <!-- *** PANNEAU VERROUILLAGE SOLUTIONS *** -->
+        <div class="solution-lock-panel" id="solutionLockPanel" role="region" aria-label="Déverrouillage des solutions">
+          <div class="lock-icon-wrap" id="lockIconWrap" aria-hidden="true">🔒</div>
+          <div class="lock-title" id="lockTitle">Solutions verrouillées</div>
+          <p class="lock-desc" id="lockDesc">
+            Entrez le code fourni par votre formateur pour débloquer l'accès aux solutions.
+          </p>
+          <div class="lock-input-row" id="lockInputRow">
+            <input
+              type="password"
+              class="lock-input"
+              id="accessCodeInput"
+              placeholder="Code d'accès…"
+              maxlength="32"
+              autocomplete="off"
+              aria-label="Code d'accès fourni par le formateur"
+            >
+            <button class="btn-unlock" id="unlockBtn" type="button">
+              <i class="bi bi-unlock-fill" aria-hidden="true"></i> Déverrouiller
+            </button>
+          </div>
+          <div class="lock-message" id="lockMessage" role="alert" aria-live="polite"></div>
+        </div>
+
+        <!-- Exercice 1 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo1">
+          <span class="exercise-level level-easy">● Niveau 1 — Débutant</span>
+          <h3 id="exo1">Exercice 1 — Hello TSSR</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Écrivez un script qui affiche « Bonjour [votre nom], technicien TSSR ». <br>
+            Utilisez une variable pour stocker le nom.
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol1">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol1">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo1-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-var">$nom</span> = <span class="tok-str">"Jean-Claude"</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Bonjour </span><span class="tok-var">$nom</span><span class="tok-str">, technicien TSSR"</span> <span class="tok-param">-ForegroundColor</span> Cyan</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercice 2 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo2">
+          <span class="exercise-level level-easy">● Niveau 1 — Débutant</span>
+          <h3 id="exo2">Exercice 2 — Infos machine</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Affichez le nom de la machine, l'utilisateur connecté et la date du jour.
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol2">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol2">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo2-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-cmd">Write-Host</span> <span class="tok-str">"Machine  : </span><span class="tok-var">$env:COMPUTERNAME</span><span class="tok-str">"</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"User     : </span><span class="tok-var">$env:USERNAME</span><span class="tok-str">"</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Date     : $(</span><span class="tok-cmd">Get-Date</span><span class="tok-str">)"</span></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercice 3 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo3">
+          <span class="exercise-level level-medium">● Niveau 2 — Intermédiaire</span>
+          <h3 id="exo3">Exercice 3 — Test de connectivité</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Testez si Google (8.8.8.8) répond. <br> Affichez un message vert en cas de succès,
+            rouge en cas d'échec.
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol3">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol3">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo3-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-kw">if</span> (<span class="tok-cmd">Test-Connection</span> <span class="tok-str">"8.8.8.8"</span> <span class="tok-param">-Count</span> 2 <span class="tok-param">-Quiet</span>) {
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"✅ Connexion OK"</span> <span class="tok-param">-ForegroundColor</span> Green
+} <span class="tok-kw">else</span> {
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"❌ Pas de réseau"</span> <span class="tok-param">-ForegroundColor</span> Red
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercice 4 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo4">
+          <span class="exercise-level level-medium">● Niveau 2 — Intermédiaire</span>
+          <h3 id="exo4">Exercice 4 — Top 3 des processus</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Affichez les 3 processus qui consomment le plus de mémoire,
+            avec leur nom et leur taille en Mo.
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol4">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol4">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo4-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-cmd">Get-Process</span> |
+    <span class="tok-cmd">Sort-Object</span> WorkingSet <span class="tok-param">-Descending</span> |
+    <span class="tok-cmd">Select-Object</span> <span class="tok-param">-First</span> 3 Name,
+        @{N=<span class="tok-str">"RAM (Mo)"</span>; E={[math]::Round(<span class="tok-var">$_</span>.WorkingSet/1MB, 1)}}</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercice 5 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo5">
+          <span class="exercise-level level-medium">● Niveau 2 — Intermédiaire</span>
+          <h3 id="exo5">Exercice 5 — Surveiller un dossier</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Lister tous les fichiers <code style="font-size: 1.1rem;">.log</code> du dossier <code style="font-size: 1.1rem;">C:\Windows\Logs</code>,
+            triés par date de modification (plus récents en premier).
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol5">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol5">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo5-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-cmd">Get-ChildItem</span> <span class="tok-str">"C:\Windows\Logs"</span> <span class="tok-param">-Filter</span> <span class="tok-str">"*.log"</span> <span class="tok-param">-Recurse</span> |
+    <span class="tok-cmd">Sort-Object</span> LastWriteTime <span class="tok-param">-Descending</span> |
+    <span class="tok-cmd">Select-Object</span> Name, LastWriteTime, Length</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercice 6 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo6">
+          <span class="exercise-level level-hard">● Niveau 3 — Avancé</span>
+          <h3 id="exo6">Exercice 6 — Rapport multi-serveurs</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Pinger une liste de 3 serveurs et afficher un tableau clair avec le résultat
+            (OK / KO) pour chacun.
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol6">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol6">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo6-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-var">$serveurs</span> = @(<span class="tok-str">"8.8.8.8"</span>, <span class="tok-str">"1.1.1.1"</span>, <span class="tok-str">"google.com"</span>)
+
+<span class="tok-var">$rapport</span> = <span class="tok-kw">foreach</span> (<span class="tok-var">$s</span> <span class="tok-kw">in</span> <span class="tok-var">$serveurs</span>) {
+    <span class="tok-var">$ok</span> = <span class="tok-cmd">Test-Connection</span> <span class="tok-var">$s</span> <span class="tok-param">-Count</span> 1 <span class="tok-param">-Quiet</span>
+    [PSCustomObject]@{
+        Serveur = <span class="tok-var">$s</span>
+        Statut  = <span class="tok-kw">if</span>(<span class="tok-var">$ok</span>){<span class="tok-str">"OK"</span>}<span class="tok-kw">else</span>{<span class="tok-str">"KO"</span>}
+    }
+}
+
+<span class="tok-var">$rapport</span> | <span class="tok-cmd">Format-Table</span> <span class="tok-param">-AutoSize</span></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercice 7 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo7">
+          <span class="exercise-level level-hard">● Niveau 3 — Avancé</span>
+          <h3 id="exo7">Exercice 7 — Audit espace disque</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Afficher pour chaque disque : <br> la lettre, la taille totale en Go,
+            l'espace libre en Go, et alerter (en rouge) si moins de 10 % libre.
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol7">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol7">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo7-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-cmt"># Correction : filtrer les volumes sans taille (évite la division par zéro)</span>
+<span class="tok-cmd">Get-Volume</span> | <span class="tok-cmd">Where-Object</span> { <span class="tok-var">$_</span>.DriveLetter <span class="tok-kw">-and</span> <span class="tok-var">$_</span>.Size <span class="tok-kw">-gt</span> 0 } | <span class="tok-cmd">ForEach-Object</span> {
+    <span class="tok-var">$total</span>   = [math]::Round(<span class="tok-var">$_</span>.Size/1GB, 1)
+    <span class="tok-var">$libre</span>   = [math]::Round(<span class="tok-var">$_</span>.SizeRemaining/1GB, 1)
+    <span class="tok-var">$pct</span>     = [math]::Round((<span class="tok-var">$libre</span>/<span class="tok-var">$total</span>)*100, 1)
+    <span class="tok-var">$couleur</span> = <span class="tok-kw">if</span>(<span class="tok-var">$pct</span> <span class="tok-kw">-lt</span> 10){<span class="tok-str">"Red"</span>}<span class="tok-kw">else</span>{<span class="tok-str">"Green"</span>}
+
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"[$(</span><span class="tok-var">$_</span><span class="tok-str">.DriveLetter)] </span><span class="tok-var">$libre</span><span class="tok-str"> Go libres / </span><span class="tok-var">$total</span><span class="tok-str"> Go (</span><span class="tok-var">$pct</span><span class="tok-str"> %)"</span> <span class="tok-param">-ForegroundColor</span> <span class="tok-var">$couleur</span>
+}</pre>
+            </div>
+            <div class="callout callout-warn" style="margin-top:1rem;">
+              <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+              <div>
+                <div class="callout-title">⚠️ Problème original : division par zéro</div>
+                Certains volumes retournés par <code style="font-size: 1.1rem;">Get-Volume</code> ont une taille de 0 (lecteurs virtuels, partitions système
+                cachées…), ce qui provoquait une division <code style="font-size: 1.1rem;">$libre/$total</code> avec <code style="font-size: 1.1rem;">$total = 0</code>. <br>
+                La correction ajoute le filtre <code style="font-size: 1.1rem;">$_.Size -gt 0</code> pour exclure ces volumes.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exercice 8 -->
+        <article class="exercise-card fade-in" aria-labelledby="exo8">
+          <span class="exercise-level level-hard">● Niveau 3 — Avancé</span>
+          <h3 id="exo8">Exercice 8 — Export CSV d'audit</h3>
+          <p>
+            <strong style="font-size: 1.2rem;">Mission :</strong> <br> Exporter la liste des services Windows arrêtés mais en démarrage automatique,
+            dans un fichier CSV sur le bureau.
+          </p>
+          <button class="solution-toggle" aria-expanded="false" aria-controls="sol8">
+            <i class="bi bi-eye-fill" aria-hidden="true"></i> Afficher la solution
+          </button>
+          <div class="solution-content" id="sol8">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">exo8-solution.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-var">$chemin</span> = <span class="tok-str">"$env:USERPROFILE\Desktop\audit-services.csv"</span>
+
+<span class="tok-cmd">Get-Service</span> |
+    <span class="tok-cmd">Where-Object</span> { <span class="tok-var">$_</span>.Status <span class="tok-kw">-eq</span> <span class="tok-str">"Stopped"</span> <span class="tok-kw">-and</span> <span class="tok-var">$_</span>.StartType <span class="tok-kw">-eq</span> <span class="tok-str">"Automatic"</span> } |
+    <span class="tok-cmd">Select-Object</span> Name, DisplayName, Status |
+    <span class="tok-cmd">Export-Csv</span> <span class="tok-param">-Path</span> <span class="tok-var">$chemin</span> <span class="tok-param">-NoTypeInformation</span> <span class="tok-param">-Encoding</span> UTF8
+
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Rapport exporté : </span><span class="tok-var">$chemin</span><span class="tok-str">"</span> <span class="tok-param">-ForegroundColor</span> Green</pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= PROJET FINAL ================= -->
+      <section class="section-block" id="projet" aria-labelledby="projet-title">
+        <div class="section-number">08 — Projet final</div>
+        <div class="section-title">
+          <div class="section-icon gold" aria-hidden="true"><i class="bi bi-trophy-fill"></i></div>
+          <h2 id="projet-title">Projet final — Outil de diagnostic système</h2>
+        </div>
+
+        <div class="project-hero fade-in">
+          <i class="bi bi-tools" aria-hidden="true"></i>
+          <h3>Diagnostic-TSSR.ps1</h3>
+          <p class="mb-0" style="font-size: 1.2rem;">
+            Un véritable outil métier que vous pourrez utiliser <strong>dès votre premier jour en entreprise</strong>. <br>
+            Il affiche un rapport complet sur la machine en une seule exécution.
+          </p>
+        </div>
+
+        <div class="glass-card fade-in">
+          <h3>🎯 Fonctionnalités à intégrer</h3>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <i class="bi bi-pc-display" aria-hidden="true"></i>
+              <strong>Infos machine</strong>
+              <small style="font-size: 1.05rem;">Nom, utilisateur, OS</small>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-router-fill" aria-hidden="true"></i>
+              <strong>Config réseau</strong>
+              <small style="font-size: 1.05rem;">IP, masque, passerelle</small>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-wifi" aria-hidden="true"></i>
+              <strong>Test connectivité</strong>
+              <small style="font-size: 1.05rem;">Ping serveurs clés</small>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-device-hdd-fill" aria-hidden="true"></i>
+              <strong>Espace disque</strong>
+              <small style="font-size: 1.05rem;">État de chaque volume</small>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-memory" aria-hidden="true"></i>
+              <strong>Mémoire & CPU</strong>
+              <small style="font-size: 1.05rem;">Top processus</small>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-gear-fill" aria-hidden="true"></i>
+              <strong>Services critiques</strong>
+              <small style="font-size: 1.05rem;">Alertes automatiques</small>
+            </div>
+          </div>
+
+          <h3>📝 Code complet du projet</h3>
+
+          <!-- *** PANNEAU VERROUILLAGE CORRECTION PROJET *** -->
+          <div class="projet-lock-panel" id="projetLockPanel" role="region" aria-label="Déverrouillage de la correction du projet">
+            <div class="lock-icon-wrap" id="projetLockIconWrap" aria-hidden="true">🔐</div>
+            <div class="lock-title" id="projetLockTitle" style="font-size: 1.3rem;">Correction du projet verrouillée</div>
+            <p class="lock-desc" id="projetLockDesc" style="font-size: 1.05rem;">
+              Le code complet de <strong>Diagnostic-TSSR.ps1</strong> est réservé à la correction formateur.<br>
+              Entrez le code spécifique au projet pour l'afficher.
+            </p>
+            <div class="lock-input-row" id="projetLockInputRow">
+              <input
+                type="password"
+                class="lock-input"
+                id="projetAccessCodeInput"
+                placeholder="Code projet…"
+                maxlength="32"
+                autocomplete="off"
+                aria-label="Code d'accès à la correction du projet"
+              >
+              <button class="btn-unlock" id="projetUnlockBtn" type="button"
+                style="background:linear-gradient(135deg,var(--ps-orange),#b45309);">
+                <i class="bi bi-unlock-fill" aria-hidden="true"></i> Déverrouiller
+              </button>
+            </div>
+            <div class="lock-message" id="projetLockMessage" role="alert" aria-live="polite"></div>
+          </div>
+
+          <!-- Contenu verrouillé : correction projet -->
+          <div class="projet-code-content" id="projetCodeContent">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">Diagnostic-TSSR.ps1</span>
+                </div>
+                <button class="btn-copy" aria-label="Copier le code"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier</button>
+              </div>
+<pre><span class="tok-cmt"># ===================================================</span>
+<span class="tok-cmt"># DIAGNOSTIC-TSSR.ps1</span>
+<span class="tok-cmt"># Outil de diagnostic système — Formation MODE 83</span>
+<span class="tok-cmt"># ===================================================</span>
+
+<span class="tok-cmd">Clear-Host</span>
+
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"==============================================="</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"   DIAGNOSTIC TSSR — $(</span><span class="tok-cmd">Get-Date</span> <span class="tok-param">-Format</span> <span class="tok-str">'dd/MM/yyyy HH:mm'</span><span class="tok-str">)"</span> <span class="tok-param">-ForegroundColor</span> Cyan
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"==============================================="</span> <span class="tok-param">-ForegroundColor</span> Yellow
+
+<span class="tok-cmt"># ----- 1. Infos machine -----</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"`n[ MACHINE ]"</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Nom       : </span><span class="tok-var">$env:COMPUTERNAME</span><span class="tok-str">"</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Utilisateur: </span><span class="tok-var">$env:USERNAME</span><span class="tok-str">"</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"OS        : $((</span><span class="tok-cmd">Get-CimInstance</span> Win32_OperatingSystem).Caption)"</span>
+<span class="tok-cmt"># Compatibilité PS 5.x et PS 6+ (Get-Uptime n'existe que sur PS 6+)</span>
+<span class="tok-var">$uptime</span> = (<span class="tok-cmd">Get-Date</span>) - (<span class="tok-cmd">Get-CimInstance</span> Win32_OperatingSystem).LastBootUpTime
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Uptime    : $(</span><span class="tok-var">$uptime</span><span class="tok-str">.Days) j $(</span><span class="tok-var">$uptime</span><span class="tok-str">.Hours) h $(</span><span class="tok-var">$uptime</span><span class="tok-str">.Minutes) min"</span>
+
+<span class="tok-cmt"># ----- 2. Réseau -----</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"`n[ RESEAU ]"</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-var">$ip</span> = <span class="tok-cmd">Get-NetIPAddress</span> <span class="tok-param">-AddressFamily</span> IPv4 |
+       <span class="tok-cmd">Where-Object</span> { <span class="tok-var">$_</span>.InterfaceAlias <span class="tok-kw">-notlike</span> <span class="tok-str">"*Loopback*"</span> } |
+       <span class="tok-cmd">Select-Object</span> <span class="tok-param">-First</span> 1
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"IP        : $(</span><span class="tok-var">$ip</span><span class="tok-str">.IPAddress)"</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"Interface : $(</span><span class="tok-var">$ip</span><span class="tok-str">.InterfaceAlias)"</span>
+
+<span class="tok-cmt"># ----- 3. Connectivité -----</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"`n[ CONNECTIVITE ]"</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-var">$cibles</span> = @(<span class="tok-str">"8.8.8.8"</span>, <span class="tok-str">"1.1.1.1"</span>, <span class="tok-str">"google.com"</span>)
+<span class="tok-kw">foreach</span> (<span class="tok-var">$c</span> <span class="tok-kw">in</span> <span class="tok-var">$cibles</span>) {
+    <span class="tok-kw">if</span> (<span class="tok-cmd">Test-Connection</span> <span class="tok-var">$c</span> <span class="tok-param">-Count</span> 1 <span class="tok-param">-Quiet</span>) {
+        <span class="tok-cmd">Write-Host</span> <span class="tok-str">"  [OK] </span><span class="tok-var">$c</span><span class="tok-str">"</span> <span class="tok-param">-ForegroundColor</span> Green
+    } <span class="tok-kw">else</span> {
+        <span class="tok-cmd">Write-Host</span> <span class="tok-str">"  [KO] </span><span class="tok-var">$c</span><span class="tok-str">"</span> <span class="tok-param">-ForegroundColor</span> Red
+    }
+}
+
+<span class="tok-cmt"># ----- 4. Espace disque (volumes réels uniquement) -----</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"`n[ DISQUES ]"</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-cmd">Get-Volume</span> | <span class="tok-cmd">Where-Object</span> { <span class="tok-var">$_</span>.DriveLetter <span class="tok-kw">-and</span> <span class="tok-var">$_</span>.Size <span class="tok-kw">-gt</span> 0 } | <span class="tok-cmd">ForEach-Object</span> {
+    <span class="tok-var">$t</span>   = [math]::Round(<span class="tok-var">$_</span>.Size / 1GB, 1)
+    <span class="tok-var">$l</span>   = [math]::Round(<span class="tok-var">$_</span>.SizeRemaining / 1GB, 1)
+    <span class="tok-var">$pct</span> = <span class="tok-kw">if</span> (<span class="tok-var">$t</span>) { [math]::Round((<span class="tok-var">$l</span> / <span class="tok-var">$t</span>) * 100, 1) } <span class="tok-kw">else</span> { 0 }
+    <span class="tok-var">$col</span> = <span class="tok-kw">if</span> (<span class="tok-var">$pct</span> <span class="tok-kw">-lt</span> 10) { <span class="tok-str">"Red"</span> } <span class="tok-kw">elseif</span> (<span class="tok-var">$pct</span> <span class="tok-kw">-lt</span> 25) { <span class="tok-str">"Yellow"</span> } <span class="tok-kw">else</span> { <span class="tok-str">"Green"</span> }
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"  [$(</span><span class="tok-var">$_</span><span class="tok-str">.DriveLetter):] </span><span class="tok-var">$l</span><span class="tok-str"> / </span><span class="tok-var">$t</span><span class="tok-str"> Go (</span><span class="tok-var">$pct</span><span class="tok-str"> %)"</span> <span class="tok-param">-ForegroundColor</span> <span class="tok-var">$col</span>
+}
+
+<span class="tok-cmt"># ----- 5. Top processus -----</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"`n[ TOP 5 PROCESSUS (RAM) ]"</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-cmd">Get-Process</span> | <span class="tok-cmd">Sort-Object</span> WorkingSet <span class="tok-param">-Descending</span> |
+    <span class="tok-cmd">Select-Object</span> <span class="tok-param">-First</span> 5 Name,
+        @{N=<span class="tok-str">"Mo"</span>; E={[math]::Round(<span class="tok-var">$_</span>.WorkingSet / 1MB, 1)}} |
+    <span class="tok-cmd">Format-Table</span> <span class="tok-param">-AutoSize</span>
+
+<span class="tok-cmt"># ----- 6. Services critiques arrêtés -----</span>
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"[ SERVICES AUTO ARRETES ]"</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-var">$servicesKO</span> = <span class="tok-cmd">Get-Service</span> |
+    <span class="tok-cmd">Where-Object</span> { <span class="tok-var">$_</span>.Status <span class="tok-kw">-eq</span> <span class="tok-str">"Stopped"</span> <span class="tok-kw">-and</span> <span class="tok-var">$_</span>.StartType <span class="tok-kw">-eq</span> <span class="tok-str">"Automatic"</span> }
+
+<span class="tok-kw">if</span> (<span class="tok-var">$servicesKO</span>) {
+    <span class="tok-var">$servicesKO</span> | <span class="tok-cmd">Select-Object</span> Name, DisplayName | <span class="tok-cmd">Format-Table</span> <span class="tok-param">-AutoSize</span>
+} <span class="tok-kw">else</span> {
+    <span class="tok-cmd">Write-Host</span> <span class="tok-str">"  Aucun service automatique arrêté ✓"</span> <span class="tok-param">-ForegroundColor</span> Green
+}
+
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"`n==============================================="</span> <span class="tok-param">-ForegroundColor</span> Yellow
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"   DIAGNOSTIC TERMINE ✓"</span> <span class="tok-param">-ForegroundColor</span> Green
+<span class="tok-cmd">Write-Host</span> <span class="tok-str">"==============================================="</span> <span class="tok-param">-ForegroundColor</span> Yellow</pre>
+          </div>
+
+          <div class="callout callout-tip mt-3">
+            <i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">Pour aller plus loin</div>
+              Quand vous serez à l'aise, essayez d'ajouter : un export du rapport en HTML ou CSV, une fonction qui vérifie
+              l'antivirus, un test du serveur proxy de l'entreprise, ou encore l'envoi du rapport par e-mail.
+              <strong>C'est comme ça qu'on devient indispensable en entreprise.</strong>
+            </div>
+          </div>
+          </div><!-- /projet-code-content -->
+        </div>
+      </section>
+
+      <!-- ================= RESSOURCES ================= -->
+      <section class="section-block" id="ressources" aria-labelledby="ressources-title">
+        <div class="section-number">09 — Ressources</div>
+        <div class="section-title">
+          <div class="section-icon blue" aria-hidden="true"><i class="bi bi-bookmark-star-fill"></i></div>
+          <h2 id="ressources-title">Ressources pour aller plus loin</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <p style="font-size: 1.1rem;">Ces ressources sont soigneusement sélectionnées pour accompagner votre progression, de la documentation officielle Microsoft jusqu'aux communautés de praticiens actifs en <script>let y=new Date().getFullYear();document.write(y+"-"+(y+1));</script>.</p>
+
+          <!-- Documentation officielle -->
+          <h3 class="mt-2">📚 Documentation officielle Microsoft</h3>
+          <div class="resource-grid">
+
+            <a href="https://learn.microsoft.com/fr-fr/powershell/scripting/overview" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Microsoft Learn — Vue d'ensemble de PowerShell (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#0078d4,#004578)" aria-hidden="true"><i class="bi bi-microsoft"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">Microsoft Learn — Vue d'ensemble PowerShell</div>
+                <p class="resource-desc">La référence officielle en français. Scripts, modules, remoting, et plus.</p>
+                <span class="resource-tag tag-officiel">Officiel</span>
+              </div>
+            </a>
+
+            <a href="https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.core/?view=powershell-7.4" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Référence des cmdlets PowerShell 7.4 (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#3b82f6,#1e40af)" aria-hidden="true"><i class="bi bi-code-square"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">Référence cmdlets PowerShell 7.4</div>
+                <p class="resource-desc">Toutes les cmdlets du module Core documentées avec exemples détaillés.</p>
+                <span class="resource-tag tag-officiel">Officiel</span>
+              </div>
+            </a>
+
+            <a href="https://learn.microsoft.com/fr-fr/powershell/scripting/windows-powershell/ise/introducing-the-windows-powershell-ise" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Windows PowerShell ISE — documentation (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)" aria-hidden="true"><i class="bi bi-terminal-split"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">PowerShell ISE & VS Code</div>
+                <p class="resource-desc">Guide officiel pour configurer votre environnement de scripting optimal.</p>
+                <span class="resource-tag tag-officiel">Officiel</span>
+              </div>
+            </a>
+
+            <a href="https://learn.microsoft.com/fr-fr/powershell/scripting/learn/remoting/running-remote-commands" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="PowerShell Remoting — documentation (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#6d28d9,#4c1d95)" aria-hidden="true"><i class="bi bi-hdd-network"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">PowerShell Remoting</div>
+                <p class="resource-desc">Exécuter des commandes à distance avec WinRM — indispensable en entreprise.</p>
+                <span class="resource-tag tag-officiel">Officiel</span>
+              </div>
+            </a>
+
+          </div>
+
+          <!-- Références pratiques -->
+          <h3 class="mt-4">🔧 Références pratiques</h3>
+          <div class="resource-grid">
+
+            <a href="https://ss64.com/ps/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="SS64 — Référence PowerShell (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><i class="bi bi-journal-code"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">SS64 — Référence PowerShell</div>
+                <p class="resource-desc">Aide-mémoire ultra-rapide de toutes les cmdlets avec syntaxe et exemples. À garder en favori.</p>
+                <span class="resource-tag tag-reference">Référence</span>
+              </div>
+            </a>
+
+            <a href="https://www.powershellgallery.com/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="PowerShell Gallery — Modules communautaires (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)" aria-hidden="true"><i class="bi bi-box-seam-fill"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">PowerShell Gallery</div>
+                <p class="resource-desc">Le dépôt officiel de modules. Installez des extensions avec <code>Install-Module</code>.</p>
+                <span class="resource-tag tag-pratique">Pratique</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/PowerShell/PowerShell" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="PowerShell sur GitHub (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#24292e,#57606a)" aria-hidden="true"><i class="bi bi-github"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">PowerShell sur GitHub</div>
+                <p class="resource-desc">Le code source ouvert de PowerShell 7. Issues, releases, et contributions.</p>
+                <span class="resource-tag tag-pratique">Open Source</span>
+              </div>
+            </a>
+
+            <a href="https://learn.microsoft.com/fr-fr/powershell/scripting/learn/ps101/00-introduction" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="PowerShell 101 — cours Microsoft (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#ec4899,#be185d)" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">PowerShell 101 — cours MS</div>
+                <p class="resource-desc">Le cours officiel Microsoft pour les débutants, structuré en chapitres progressifs.</p>
+                <span class="resource-tag tag-pratique">Formation</span>
+              </div>
+            </a>
+
+          </div>
+
+          <!-- Communauté & veille -->
+          <h3 class="mt-4">🌐 Communauté & veille</h3>
+          <div class="resource-grid">
+
+            <a href="https://powershell.org/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="PowerShell.org — communauté (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)" aria-hidden="true"><i class="bi bi-people-fill"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">PowerShell.org</div>
+                <p class="resource-desc">La plus grande communauté indépendante. Forums, articles, ressources avancées.</p>
+                <span class="resource-tag tag-communaute">Communauté</span>
+              </div>
+            </a>
+
+            <a href="https://www.reddit.com/r/PowerShell/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Reddit r/PowerShell (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#ff4500,#b33000)" aria-hidden="true"><i class="bi bi-reddit"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">Reddit r/PowerShell</div>
+                <p class="resource-desc">+250 000 membres. Questions, scripts partagés, bonnes pratiques quotidiennes.</p>
+                <span class="resource-tag tag-communaute">Communauté</span>
+              </div>
+            </a>
+
+            <a href="https://learn.microsoft.com/fr-fr/shows/it-ops-talk/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="IT Ops Talk — Microsoft Shows (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)" aria-hidden="true"><i class="bi bi-play-circle-fill"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">IT Ops Talk — Microsoft</div>
+                <p class="resource-desc">Épisodes vidéo sur l'administration système Windows, PowerShell inclus. Gratuit.</p>
+                <span class="resource-tag tag-communaute">Vidéos</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/janikvonrotz/awesome-powershell" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Awesome PowerShell — liste curatée (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#f0c674,#c69b4d)" aria-hidden="true"><i class="bi bi-star-fill"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">Awesome PowerShell</div>
+                <p class="resource-desc">Liste curatée sur GitHub : outils, modules, tutoriels et ressources d'exception.</p>
+                <span class="resource-tag tag-communaute">Curation</span>
+              </div>
+            </a>
+
+          </div>
+
+          <!-- Certifications -->
+          <h3 class="mt-4">🏅 Certifications professionnelles Microsoft</h3>
+          <div class="resource-grid">
+
+            <a href="https://learn.microsoft.com/fr-fr/certifications/exams/az-104/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Certification AZ-104 Azure Administrator (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#0078d4,#004578)" aria-hidden="true"><i class="bi bi-cloud-fill"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">AZ-104 — Azure Administrator</div>
+                <p class="resource-desc">PowerShell est au cœur de cet examen Azure. La prochaine étape naturelle après le TSSR.</p>
+                <span class="resource-tag tag-certification">Certification</span>
+              </div>
+            </a>
+
+            <a href="https://learn.microsoft.com/fr-fr/certifications/exams/ms-102/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Certification MS-102 Microsoft 365 (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#0f172a,#1e293b)" aria-hidden="true"><i class="bi bi-microsoft"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">MS-102 — Microsoft 365 Admin</div>
+                <p class="resource-desc">Administration Microsoft 365 avec PowerShell et Exchange Online. Très demandé en entreprise.</p>
+                <span class="resource-tag tag-certification">Certification</span>
+              </div>
+            </a>
+
+            <a href="https://learn.microsoft.com/fr-fr/certifications/exams/sc-200/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Certification SC-200 Security Operations Analyst (nouvelle fenêtre)">
+              <div class="resource-icon" style="background:linear-gradient(135deg,#ef4444,#b91c1c)" aria-hidden="true"><i class="bi bi-shield-fill-check"></i></div>
+              <div class="resource-body">
+                <div class="resource-title">SC-200 — Security Analyst</div>
+                <p class="resource-desc">PowerShell pour la cybersécurité et la réponse aux incidents. Pour les plus ambitieux.</p>
+                <span class="resource-tag tag-certification">Certification</span>
+              </div>
+            </a>
+
+          </div>
+
+          <div class="callout callout-tip mt-4">
+            <i class="bi bi-bookmark-heart-fill" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">Conseil du formateur</div>
+              Commencez par <strong>Microsoft Learn</strong> et <strong>SS64</strong> pour votre quotidien. <br> Rejoignez <strong>Reddit r/PowerShell</strong>
+              pour voir comment les professionnels résolvent de vrais problèmes. <br> Et visez la certification <strong>AZ-104</strong>
+              dans les 18 mois qui suivent votre TSSR — c'est un accélérateur de carrière prouvé.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONCLUSION ================= -->
+      <section class="section-block" id="conclusion" aria-labelledby="conclusion-title">
+        <div class="section-number">Bravo !</div>
+        <div class="section-title">
+          <div class="section-icon gold" aria-hidden="true"><i class="bi bi-trophy"></i></div>
+          <h2 id="conclusion-title">Conclusion — Vous êtes maintenant un vrai technicien</h2>
+        </div>
+
+        <div class="glass-card fade-in">
+          <h3>🎓 Ce que vous venez d'accomplir</h3>
+          <p>
+            Prenez un instant pour mesurer le chemin parcouru. <br> Vous êtes arrivés ici en débutants, peut-être intimidés par
+            cette <strong>console noire ou bleue remplie de texte</strong> qui semblait réservée aux experts. <br> Et vous en ressortez
+            avec une maîtrise solide des fondations de PowerShell, des réflexes de vrai professionnel et, surtout,
+            <strong>un outil de diagnostic concret que vous pouvez utiliser dès maintenant</strong>.
+          </p>
+          <p>
+            Vous savez désormais naviguer dans le système, inspecter processus et services, tester une connectivité réseau,
+            gérer des utilisateurs locaux, écrire des scripts avec variables, conditions et boucles, et assembler
+            tout cela en un <strong>outil professionnel complet</strong>. <br> C'est énorme. <br> Ce sont exactement les compétences
+            qu'un recruteur attend d'un bon candidat TSSR.
+          </p>
+
+          <h3 class="mt-4">💪 Pourquoi vous devez continuer à pratiquer</h3>
+          <p>
+            PowerShell, c'est comme le vélo : <strong>ça s'apprend en pédalant</strong>. <br> La seule façon de vraiment progresser,
+            c'est d'utiliser la console au quotidien. <br> Au début, vous mettrez 5 minutes à écrire ce qu'un expert fait en 10 secondes. <br>
+            Puis, petit à petit, les réflexes viendront. <br> Les commandes deviendront naturelles. <br> Et un jour,
+            <strong>vous serez celui qu'on appelle</strong> quand personne d'autre ne sait résoudre le problème.
+          </p>
+          <ul class="custom-list">
+            <li>Ouvrez PowerShell <strong>tous les jours</strong>, même juste 10 minutes, pour vous entraîner</li>
+            <li>Remplacez progressivement vos clics souris par des commandes PowerShell</li>
+            <li>Quand vous ne savez pas faire quelque chose : <code style="font-size: 1.1rem;">Get-Help</code> est votre meilleur ami</li>
+            <li>Gardez un dossier <strong>« mes scripts utiles »</strong> qui grandira au fil de votre carrière</li>
+            <li>Explorez la documentation Microsoft officielle (<em><a href="https://learn.microsoft.com/fr-fr/powershell/" target="_blank" rel="noopener noreferrer" title="Cliquez ici pour en savoir plus">docs.microsoft.com/powershell</a></em>)</li>
+          </ul>
+
+          <h3 class="mt-4">🚀 Votre avenir professionnel en tant que TSSR</h3>
+          <p>
+            Imaginez votre première semaine en entreprise : un utilisateur vous appelle pour un problème d'imprimante. <br>
+            Pendant que vos collègues cliquent frénétiquement dans les menus, vous lancez <strong>3 lignes PowerShell</strong>,
+            vous identifiez le problème, vous le corrigez. <br> Cela dure 2 minutes. <br> Votre chef vous regarde. <br> Vos collègues aussi.
+            <strong>Vous venez de faire la différence.</strong>
+          </p>
+          <p>
+            Quelques mois plus tard, on vous demande de créer 50 comptes utilisateurs pour un nouveau service.
+            Un collègue ouvrirait l'outil graphique 50 fois. Vous, vous écrivez un script <strong>qui fait le travail en 30 secondes</strong>.
+            C'est exactement comme ça qu'on progresse dans ce métier : <strong>en apportant de la valeur mesurable</strong>.
+          </p>
+          <p>
+            PowerShell vous ouvrira les portes de <strong>l'administration Active Directory</strong>, de la gestion de parcs à distance,
+            de l'<strong>automatisation DevOps</strong>, du cloud Azure, des scripts de sauvegarde… c'est une compétence qui grandit
+            avec vous tout au long de votre carrière.
+          </p>
+
+          <h3 class="mt-4">🌟 Le mot de la fin</h3>
+          <p>
+            Vous n'êtes plus un débutant. <br> Vous avez franchi une étape que la majorité des gens ne franchissent jamais :
+            celle de <strong>comprendre la machine au lieu de la subir</strong>. <br> Chaque ligne que vous écrirez maintenant
+            vous fera progresser. <br> Chaque erreur vous apprendra quelque chose. <br> Chaque script réussi sera une petite victoire.
+          </p>
+          <p>
+            <strong>Continuez. Pratiquez. Soyez curieux.</strong> <br> Et rappelez-vous : les meilleurs techniciens ne sont pas ceux
+            who savent tout, but ceux qui <strong>savent trouver la réponse</strong>. <br> Avec PowerShell, vous avez désormais
+            cet outil entre les mains.
+          </p>
+          <p style="font-size: 1.15rem; color: var(--ps-gold); font-weight: 600; text-align: center; margin-top: 2rem;">
+            Bienvenue dans le monde des vrais techniciens. Vous allez faire un métier passionnant.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-brand">
+        <i class="bi bi-terminal-fill me-2" aria-hidden="true"></i>Cours PowerShell TSSR
+      </div>
+      <p class="footer-text">
+        Ressource pédagogique pour la formation <strong>Technicien Supérieur Systèmes et Réseaux</strong>
+      </p>
+      <p class="footer-text mb-0">
+        <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>MODE 83 — Centre de formation digital, Draguignan (Var)
+      </p>
+      <div class="footer-meta">© <script>document.write(new Date().getFullYear());</script> — Formation TSSR · Créé avec soin pour les stagiaires<br><span class="mt-2 d-inline-block"><i class="bi bi-universal-access-circle me-1" aria-hidden="true"></i>Accessibilité WCAG AA · <i class="bi bi-speedometer2 me-1 ms-2" aria-hidden="true"></i>Optimisé Lighthouse · <i class="bi bi-code-slash me-1 ms-2" aria-hidden="true"></i>HTML5 + Bootstrap 5.3.0</span></div>
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <button class="scroll-top" id="scrollTop" aria-label="Retour en haut de la page" title="Retour en haut">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Bootstrap 5.3.0 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+
+
+  <script src="js/script.js" defer></script>
+
+  <script>
+    
+  </script>
+
+
+
+  <script>
+    
+  </script>
+
+  
+  <script>
+    
+  </script>
+</body>
+</html>
